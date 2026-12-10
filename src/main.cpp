@@ -35,6 +35,7 @@ int main(int argc, char* argv[])
         std::cout << "Transformacja: t=(" << transform.pose.translation().transpose()
                   << ") katy [deg]=(" << transform.anglesDeg.transpose()
                   << ") RMS=" << transform.rms << "\n";
+        saveTransformReport("raporty/transformacja.txt", transform);
 
         std::cout << "Raporty zapisane w folderze raporty/\n";
     }
