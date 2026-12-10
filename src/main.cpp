@@ -2,6 +2,7 @@
 #include <iostream>
 #include <string>
 
+#include "plane.h"
 #include "points_io.h"
 
 // Użycie: estymacja [plik_plaszczyzny] [plik_source] [plik_target]
@@ -17,9 +18,10 @@ int main(int argc, char* argv[])
         const PointCloud source = loadPoints(sourceFile);
         const PointCloud target = loadPoints(targetFile);
 
-        std::cout << "Wczytane punkty: plaszczyzna " << cloud.size()
-                  << ", source " << source.size()
-                  << ", target " << target.size() << "\n";
+        const Plane plane = fitPlane(cloud);
+        std::cout << "Plaszczyzna: A=" << plane.normal.x() << " B=" << plane.normal.y()
+                  << " C=" << plane.normal.z() << " D=" << plane.d
+                  << " RMS=" << plane.rms << "\n";
     }
     catch (const std::exception& error) {
         std::cerr << "Blad: " << error.what() << "\n";

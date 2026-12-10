@@ -16,6 +16,7 @@ FetchContent_MakeAvailable(eigen)
 add_executable(estymacja
     src/main.cpp
     src/points_io.cpp
+    src/plane.cpp
 )
 target_include_directories(estymacja SYSTEM PRIVATE ${eigen_SOURCE_DIR})
 
