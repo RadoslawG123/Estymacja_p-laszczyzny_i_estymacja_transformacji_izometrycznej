@@ -6,6 +6,7 @@
 #include "plane.h"
 #include "points_io.h"
 #include "report.h"
+#include "transform.h"
 
 // Użycie: estymacja [plik_plaszczyzny] [plik_source] [plik_target]
 // Bez argumentów program bierze pliki z folderu data/
@@ -20,14 +21,20 @@ int main(int argc, char* argv[])
 
         // a) płaszczyzna
         const PointCloud cloud = loadPoints(planeFile);
-        const PointCloud source = loadPoints(sourceFile);
-        const PointCloud target = loadPoints(targetFile);
 
         const Plane plane = fitPlane(cloud);
         std::cout << "Plaszczyzna: A=" << plane.normal.x() << " B=" << plane.normal.y()
                   << " C=" << plane.normal.z() << " D=" << plane.d
                   << " RMS=" << plane.rms << "\n";
         savePlaneReport("raporty/plaszczyzna.txt", cloud, plane);
+
+        // b) transformacja source -> target
+        const PointCloud source = loadPoints(sourceFile);
+        const PointCloud target = loadPoints(targetFile);
+        const Transform transform = estimateTransform(source, target);
+        std::cout << "Transformacja: t=(" << transform.pose.translation().transpose()
+                  << ") katy [deg]=(" << transform.anglesDeg.transpose()
+                  << ") RMS=" << transform.rms << "\n";
 
         std::cout << "Raporty zapisane w folderze raporty/\n";
     }
