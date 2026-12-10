@@ -17,6 +17,7 @@ add_executable(estymacja
     src/main.cpp
     src/points_io.cpp
     src/plane.cpp
+    src/report.cpp
 )
 target_include_directories(estymacja SYSTEM PRIVATE ${eigen_SOURCE_DIR})
 
